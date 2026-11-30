@@ -4,6 +4,7 @@ extends Node3D
 @onready var primary_gun = $Gun
 @onready var interact_hud = $Interact
 @onready var notif_hud = $Notifs
+@onready var reticule_hud = $Reticule
 
 @export var gun_offset : Node
 @export var secondary_gun : Node
@@ -41,6 +42,8 @@ func _process(delta: float) -> void:
 		position = position.move_toward(start_position, (start_position - position).length_squared() * up_strength * delta)
 
 func _physics_process(delta: float) -> void:
+	reticule_hud.set_info(gun_offset.last_aim_pos, gun_offset.last_aim_dist)
+	
 	if body.input.is_action_pressed("Fire"):
 		gun_offset.fire_held()
 

@@ -1,11 +1,12 @@
-[gd_scene load_steps=7 format=3 uid="uid://dbux6t1psgurc"]
+[gd_scene load_steps=8 format=3 uid="uid://dbux6t1psgurc"]
 
 [ext_resource type="Script" uid="uid://d1oldice8j1qh" path="res://scripts/camera_3d.gd" id="1_lligi"]
 [ext_resource type="PackedScene" uid="uid://ccwe7w8wx04s0" path="res://things/gun_silenced.tscn" id="2_xptlt"]
 [ext_resource type="Script" uid="uid://chuqtraxo75du" path="res://things/interact_hud.gd" id="4_04hjy"]
+[ext_resource type="Texture2D" uid="uid://32yrps20dwn7" path="res://sprites/border.png" id="4_qhbp1"]
 [ext_resource type="Script" uid="uid://c0wxv5bjptg66" path="res://things/notifs.gd" id="5_8qub5"]
-[ext_resource type="Texture2D" uid="uid://61tha5d2x5oq" path="res://house_meter_ref.png" id="5_qhbp1"]
 [ext_resource type="PackedScene" uid="uid://q5ec0yb35x3f" path="res://things/notif_label.tscn" id="6_ue5id"]
+[ext_resource type="Script" uid="uid://c1n8boxw284r" path="res://things/reticule.gd" id="7_8qub5"]
 
 [node name="CameraRotator" type="Node3D" node_paths=PackedStringArray("gun_offset")]
 script = ExtResource("1_lligi")
@@ -28,12 +29,12 @@ texture_filter = 1
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
-texture = ExtResource("5_qhbp1")
+texture = ExtResource("4_qhbp1")
 draw_center = false
-patch_margin_left = 2
-patch_margin_top = 2
-patch_margin_right = 2
-patch_margin_bottom = 2
+patch_margin_left = 12
+patch_margin_top = 12
+patch_margin_right = 12
+patch_margin_bottom = 12
 
 [node name="Label" type="Label" parent="Interact"]
 texture_filter = 1
@@ -63,3 +64,33 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 alignment = 2
+
+[node name="Reticule" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("7_8qub5")
+
+[node name="Sprite2D" type="Sprite2D" parent="Reticule"]
+texture_filter = 1
+texture = ExtResource("4_qhbp1")
+
+[node name="Distance" type="Label" parent="Reticule"]
+texture_filter = 1
+layout_mode = 0
+offset_left = -16.0
+offset_top = 16.0
+offset_right = 11.0
+offset_bottom = 29.0
+text = "---.-"
+horizontal_alignment = 2
+
+[node name="M" type="Label" parent="Reticule"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 12.0
+offset_top = 16.0
+offset_right = 35.0
+offset_bottom = 29.0
+text = "M"

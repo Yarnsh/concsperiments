@@ -28,6 +28,9 @@ var cam_move_offset = Vector2.ZERO
 var cam_move_sensitivity = 3.0
 var cam_move_recovery = 0.1
 
+var last_aim_pos = Vector3.ZERO
+var last_aim_dist = -1.0
+
 var gun_heat = 0.0
 
 @export var auto = false
@@ -96,6 +99,18 @@ func _process(delta: float) -> void:
 	# heat haze visual
 	heat_haze_effect.gun_heat = gun_heat
 	gun_heat = move_toward(gun_heat, 0.0, 0.05 * delta)
+	
+	if !npc:
+		_update_reticule()
+
+func _update_reticule():
+	shooter.force_raycast_update()
+	if shooter.is_colliding():
+		last_aim_pos = shooter.get_collision_point()
+		last_aim_dist = (last_aim_pos - shooter.global_position).length()
+	else:
+		last_aim_pos = shooter.global_position - shooter.global_basis.z * 500.0
+		last_aim_dist = -1.0
 
 func emit_noise():
 	for b in fire_noise.get_overlapping_bodies():
