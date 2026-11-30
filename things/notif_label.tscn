@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://q5ec0yb35x3f"]
+
+[ext_resource type="Script" uid="uid://byn1ptb3kwkml" path="res://things/notif_label.gd" id="1_0efcq"]
+
+[node name="NotifLabel" type="Label"]
+text = "Picked up fuckass weapon"
+script = ExtResource("1_0efcq")

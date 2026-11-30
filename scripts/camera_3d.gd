@@ -3,6 +3,7 @@ extends Node3D
 @onready var body = $".."
 @onready var primary_gun = $Gun
 @onready var interact_hud = $Interact
+@onready var notif_hud = $Notifs
 
 @export var gun_offset : Node
 @export var secondary_gun : Node
@@ -82,6 +83,9 @@ func pickup_gun(prefab):
 	gun_offset = secondary_gun
 	gun_offset.add_exceptions(body.model.colliders.get_all_colliders())
 	secondary_gun.trigger_raise()
+	
+	notif_hud.notify("Connected to " + secondary_gun.name)
+	
 	return true
 
 func drop_secondary():
@@ -101,6 +105,8 @@ func switch_gun():
 		gun_offset = primary_gun
 		primary_gun.show()
 		primary_gun.trigger_raise()
+		
+		notif_hud.notify("Connected to " + primary_gun.name)
 	
 	return # old switching code
 	if gun_offset == primary_gun and secondary_gun != null:

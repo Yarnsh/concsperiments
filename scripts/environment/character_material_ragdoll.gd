@@ -46,6 +46,4 @@ func _ready() -> void:
 func hit_by_bullet(info):
 	bullet_hit.emit(info)
 	
-	print(info.get("direction", Vector3.ZERO), ", ", info.get("point", Vector3.ZERO) - global_position)
-	
-	apply_impulse(info.get("direction", Vector3.ZERO) * 30.0, info.get("point", Vector3.ZERO) - global_position)
+	apply_impulse(info.get("direction", Vector3.ZERO) * info.get("impulse", 30.0), info.get("point", Vector3.ZERO) - global_position)

@@ -1,9 +1,11 @@
-[gd_scene load_steps=5 format=3 uid="uid://dbux6t1psgurc"]
+[gd_scene load_steps=7 format=3 uid="uid://dbux6t1psgurc"]
 
 [ext_resource type="Script" uid="uid://d1oldice8j1qh" path="res://scripts/camera_3d.gd" id="1_lligi"]
 [ext_resource type="PackedScene" uid="uid://ccwe7w8wx04s0" path="res://things/gun_silenced.tscn" id="2_xptlt"]
 [ext_resource type="Script" uid="uid://chuqtraxo75du" path="res://things/interact_hud.gd" id="4_04hjy"]
+[ext_resource type="Script" uid="uid://c0wxv5bjptg66" path="res://things/notifs.gd" id="5_8qub5"]
 [ext_resource type="Texture2D" uid="uid://61tha5d2x5oq" path="res://house_meter_ref.png" id="5_qhbp1"]
+[ext_resource type="PackedScene" uid="uid://q5ec0yb35x3f" path="res://things/notif_label.tscn" id="6_ue5id"]
 
 [node name="CameraRotator" type="Node3D" node_paths=PackedStringArray("gun_offset")]
 script = ExtResource("1_lligi")
@@ -38,5 +40,26 @@ texture_filter = 1
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 23.0
-theme_override_font_sizes/font_size = 12
 text = "Test"
+
+[node name="Notifs" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 11.0
+offset_top = -340.0
+offset_right = 813.0
+offset_bottom = -10.0
+grow_vertical = 0
+script = ExtResource("5_8qub5")
+notif_prefab = ExtResource("6_ue5id")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Notifs"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 2

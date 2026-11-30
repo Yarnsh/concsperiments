@@ -25,6 +25,11 @@ config/icon="res://icon.svg"
 ColliderMaterialDefinitions="*res://scripts/collider_material_definitions.gd"
 Globals="*res://scripts/globals.gd"
 
+[gui]
+
+theme/default_font_antialiasing=2
+theme/custom_font="uid://dy8wnbr2822rc"
+
 [input]
 
 Jump={
