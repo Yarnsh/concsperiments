@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://dbux6t1psgurc"]
+[gd_scene load_steps=13 format=3 uid="uid://dbux6t1psgurc"]
 
 [ext_resource type="Script" uid="uid://d1oldice8j1qh" path="res://scripts/camera_3d.gd" id="1_lligi"]
 [ext_resource type="PackedScene" uid="uid://ccwe7w8wx04s0" path="res://things/gun_silenced.tscn" id="2_xptlt"]
@@ -7,6 +7,21 @@
 [ext_resource type="Script" uid="uid://c0wxv5bjptg66" path="res://things/notifs.gd" id="5_8qub5"]
 [ext_resource type="PackedScene" uid="uid://q5ec0yb35x3f" path="res://things/notif_label.tscn" id="6_ue5id"]
 [ext_resource type="Script" uid="uid://c1n8boxw284r" path="res://things/reticule.gd" id="7_8qub5"]
+[ext_resource type="Shader" uid="uid://dw7qy8jgx3k61" path="res://shaders/blur_shadow.gdshader" id="8_ue5id"]
+[ext_resource type="Texture2D" uid="uid://0lfetdlaj2yk" path="res://sprites/border_bg.png" id="9_vknlh"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_djecf"]
+shader = ExtResource("8_ue5id")
+shader_parameter/sigma = 10.0
+shader_parameter/alpha = 1.0
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_vknlh"]
+viewport_path = NodePath("Notifs/SubViewport")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vknlh"]
+shader = ExtResource("8_ue5id")
+shader_parameter/sigma = 10.00000047174012
+shader_parameter/alpha = 0.400000019
 
 [node name="CameraRotator" type="Node3D" node_paths=PackedStringArray("gun_offset")]
 script = ExtResource("1_lligi")
@@ -56,14 +71,32 @@ grow_vertical = 0
 script = ExtResource("5_8qub5")
 notif_prefab = ExtResource("6_ue5id")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Notifs"]
-layout_mode = 1
+[node name="SubViewport" type="SubViewport" parent="Notifs"]
+transparent_bg = true
+size = Vector2i(1152, 648)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Notifs/SubViewport"]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = -10.0
+offset_right = 10.0
+offset_bottom = -10.0
 grow_horizontal = 2
 grow_vertical = 2
 alignment = 2
+
+[node name="Sprite2D2" type="Sprite2D" parent="Notifs"]
+texture_filter = 1
+material = SubResource("ShaderMaterial_djecf")
+position = Vector2(565, 16)
+texture = SubResource("ViewportTexture_vknlh")
+
+[node name="Sprite2D" type="Sprite2D" parent="Notifs"]
+texture_filter = 1
+position = Vector2(565, 16)
+texture = SubResource("ViewportTexture_vknlh")
 
 [node name="Reticule" type="Control" parent="."]
 layout_mode = 3
@@ -71,6 +104,12 @@ anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 script = ExtResource("7_8qub5")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Reticule"]
+modulate = Color(1, 1, 1, 0.26666668)
+texture_filter = 1
+material = SubResource("ShaderMaterial_vknlh")
+texture = ExtResource("9_vknlh")
 
 [node name="Sprite2D" type="Sprite2D" parent="Reticule"]
 texture_filter = 1
