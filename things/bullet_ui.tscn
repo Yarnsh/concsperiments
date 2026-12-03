@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://ccs3hu2yoaenw"]
+
+[ext_resource type="Texture2D" uid="uid://bdsu2eokgxp66" path="res://sprites/ui_bullet.png" id="1_fq1pf"]
+
+[node name="BulletUI" type="TextureRect"]
+texture_filter = 1
+texture = ExtResource("1_fq1pf")

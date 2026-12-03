@@ -1,16 +1,18 @@
 extends RigidBody3D
 
-@export var player_prefab : PackedScene
+@export var prefab : PackedScene
 @onready var interactor = $Interactor
 @onready var col_sfx = $CollisionSFX
 var prev_vel = null
+
+var ammo = -1
 
 func _ready() -> void:
 	body_entered.connect(collided)
 
 func interact(body):
 	if body != null:
-		if body.camera.pickup_gun(player_prefab):
+		if body.camera.pickup_gun(self):
 			interactor.delete()
 			queue_free()
 

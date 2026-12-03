@@ -18,13 +18,10 @@ continuous_cd = true
 contact_monitor = true
 max_contacts_reported = 1
 script = ExtResource("1_5qb4r")
-player_prefab = ExtResource("2_go2yh")
+prefab = ExtResource("2_go2yh")
 
 [node name="mac10" parent="." instance=ExtResource("3_ekqef")]
 transform = Transform3D(0.04, 0, 0, 0, 0.04, 0, 0, 0, 0.04, 0, 0, 0)
-
-[node name="Cube_001" parent="mac10" index="0"]
-layers = 3
 
 [node name="Cylinder" parent="mac10" index="1"]
 visible = false

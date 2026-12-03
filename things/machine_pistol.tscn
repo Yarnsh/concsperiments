@@ -148,6 +148,7 @@ radius = 20.0
 [node name="MachinePistol" type="Node3D"]
 script = ExtResource("1_utqba")
 pickup_prefab_path = &"res://things/machine_pistol_pickup.tscn"
+max_ammo = 40
 auto = true
 shot_delay = 40
 

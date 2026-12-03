@@ -18,7 +18,7 @@ continuous_cd = true
 contact_monitor = true
 max_contacts_reported = 1
 script = ExtResource("1_av280")
-player_prefab = ExtResource("2_av280")
+prefab = ExtResource("2_av280")
 
 [node name="SnW39-2" parent="." instance=ExtResource("3_8l61n")]
 transform = Transform3D(0.040000014, 0, 0, 0, 0.040000014, 0, 0, 0, 0.04, 0.0075593106, 0.016800448, 0.0064050555)

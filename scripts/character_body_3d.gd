@@ -70,7 +70,6 @@ func noise_alert(info):
 
 func got_shot(source):
 	if health > 0:
-		print("OW")
 		damage_taken.emit(source)
 		health -= 1
 		if health <= 0:

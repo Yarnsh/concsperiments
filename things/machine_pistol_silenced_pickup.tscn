@@ -12,19 +12,16 @@ size = Vector3(0.07421875, 0.09106445, 0.51846313)
 [sub_resource type="BoxShape3D" id="BoxShape3D_jsnrv"]
 size = Vector3(0.03515625, 0.32922363, 0.0627594)
 
-[node name="MachinePistolPickup" type="RigidBody3D"]
+[node name="MachinePistolSilencedPickup" type="RigidBody3D"]
 collision_layer = 0
 continuous_cd = true
 contact_monitor = true
 max_contacts_reported = 1
 script = ExtResource("1_37n0j")
-player_prefab = ExtResource("2_37n0j")
+prefab = ExtResource("2_37n0j")
 
 [node name="mac10" parent="." instance=ExtResource("3_i2k5h")]
 transform = Transform3D(0.04, 0, 0, 0, 0.04, 0, 0, 0, 0.04, 0, 0, 0)
-
-[node name="Cube_001" parent="mac10" index="0"]
-layers = 3
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.037963867, 0.15968323)

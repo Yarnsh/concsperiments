@@ -33,6 +33,9 @@ var last_aim_dist = -1.0
 
 var gun_heat = 0.0
 
+@export var max_ammo = 7
+@onready var ammo = max_ammo
+
 @export var auto = false
 @export var shot_delay = 0
 var shot_time = 0
@@ -121,7 +124,7 @@ func fire_held():
 		fire()
 
 func fire():
-	if Time.get_ticks_msec() > shot_time + shot_delay:
+	if Time.get_ticks_msec() > shot_time + shot_delay and ammo > 0:
 		shot_time = Time.get_ticks_msec()
 		shooter.fire()
 		muzzle_flash_anim.play("flash")
@@ -129,3 +132,4 @@ func fire():
 		recoil_offset.shot_fired()
 		gun_heat += 0.05
 		emit_noise()
+		ammo -= 1

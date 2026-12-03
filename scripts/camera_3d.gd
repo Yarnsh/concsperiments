@@ -5,6 +5,7 @@ extends Node3D
 @onready var interact_hud = $HUD/Interact
 @onready var notif_hud = $HUD/Notifs
 @onready var reticule_hud = $HUD/Reticule
+@onready var ammo_hud = $HUD/AmmoCount
 
 @export var gun_offset : Node
 @export var secondary_gun : Node
@@ -35,6 +36,7 @@ func add_gun_exceptions(gun):
 func _process(delta: float) -> void:
 	_update_mouselook()
 	_update_interact()
+	ammo_hud.set_ammo_count(gun_offset.ammo)
 	
 	if position.y < start_position.y:
 		position = position.move_toward(start_position, (start_position - position).length_squared() * spring_strength * delta)
@@ -75,11 +77,13 @@ func _update_interact():
 			dot = do
 	interact_hud.set_interactable(closest)
 
-func pickup_gun(prefab):
+func pickup_gun(pickup):
 	drop_secondary()
 	
-	var g = prefab.instantiate()
+	var g = pickup.prefab.instantiate()
 	add_child(g)
+	if pickup.ammo >= 0:
+		g.ammo = pickup.ammo
 	secondary_gun = g
 	primary_gun.hide()
 	secondary_gun.show()
@@ -94,6 +98,7 @@ func pickup_gun(prefab):
 func drop_secondary():
 	if secondary_gun != null:
 		var drop = secondary_gun.pickup_prefab.instantiate()
+		drop.ammo = secondary_gun.ammo
 		get_owner().add_child(drop)
 		drop.global_transform = body.global_transform
 		drop.linear_velocity = global_basis.z * -3.0

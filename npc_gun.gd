@@ -20,9 +20,11 @@ func _ready() -> void:
 func add_exceptions():
 	gun.add_exceptions(character.model.colliders.get_all_colliders())
 
-func pickup_gun(prefab):
-	var g = prefab.instantiate()
+func pickup_gun(pickup):
+	var g = pickup.prefab.instantiate()
 	palm.add_child(g)
+	if pickup.ammo >= 0:
+		g.ammo = pickup.ammo
 	g.enable_npc_mode()
 	gun = g
 	add_exceptions()
@@ -32,6 +34,7 @@ func drop_gun():
 	if gun != null:
 		var drop = gun.pickup_prefab.instantiate()
 		get_owner().add_child(drop)
+		drop.ammo = gun.ammo
 		drop.global_transform = character.global_transform
 		drop.linear_velocity = global_basis.z * -3.0
 		gun.hide()

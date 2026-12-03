@@ -148,6 +148,7 @@ radius = 10.0
 [node name="MachinePistol" type="Node3D"]
 script = ExtResource("1_htqqr")
 pickup_prefab_path = &"res://things/machine_pistol_silenced_pickup.tscn"
+max_ammo = 40
 auto = true
 shot_delay = 40
 
