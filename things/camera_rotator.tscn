@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3 uid="uid://dbux6t1psgurc"]
+[gd_scene load_steps=11 format=3 uid="uid://dbux6t1psgurc"]
 
 [ext_resource type="Script" uid="uid://d1oldice8j1qh" path="res://scripts/camera_3d.gd" id="1_lligi"]
 [ext_resource type="PackedScene" uid="uid://ccwe7w8wx04s0" path="res://things/gun_silenced.tscn" id="2_xptlt"]
@@ -8,20 +8,14 @@
 [ext_resource type="PackedScene" uid="uid://q5ec0yb35x3f" path="res://things/notif_label.tscn" id="6_ue5id"]
 [ext_resource type="Script" uid="uid://c1n8boxw284r" path="res://things/reticule.gd" id="7_8qub5"]
 [ext_resource type="Shader" uid="uid://dw7qy8jgx3k61" path="res://shaders/blur_shadow.gdshader" id="8_ue5id"]
-[ext_resource type="Texture2D" uid="uid://0lfetdlaj2yk" path="res://sprites/border_bg.png" id="9_vknlh"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_djecf"]
 shader = ExtResource("8_ue5id")
-shader_parameter/sigma = 10.0
+shader_parameter/sigma = 3.0000001392401203
 shader_parameter/alpha = 1.0
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_vknlh"]
-viewport_path = NodePath("Notifs/SubViewport")
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_vknlh"]
-shader = ExtResource("8_ue5id")
-shader_parameter/sigma = 10.00000047174012
-shader_parameter/alpha = 0.400000019
+viewport_path = NodePath("HUD")
 
 [node name="CameraRotator" type="Node3D" node_paths=PackedStringArray("gun_offset")]
 script = ExtResource("1_lligi")
@@ -32,14 +26,29 @@ cull_mask = 524287
 
 [node name="Gun" parent="." instance=ExtResource("2_xptlt")]
 
-[node name="Interact" type="Control" parent="."]
+[node name="Sprite2D2" type="Sprite2D" parent="."]
+texture_filter = 1
+material = SubResource("ShaderMaterial_djecf")
+position = Vector2(576, 324)
+texture = SubResource("ViewportTexture_vknlh")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(576, 324)
+texture = SubResource("ViewportTexture_vknlh")
+
+[node name="HUD" type="SubViewport" parent="."]
+transparent_bg = true
+size = Vector2i(1152, 648)
+
+[node name="Interact" type="Control" parent="HUD"]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 script = ExtResource("4_04hjy")
 
-[node name="InteractOutline" type="NinePatchRect" parent="Interact"]
+[node name="InteractOutline" type="NinePatchRect" parent="HUD/Interact"]
 texture_filter = 1
 layout_mode = 0
 offset_right = 40.0
@@ -51,71 +60,51 @@ patch_margin_top = 12
 patch_margin_right = 12
 patch_margin_bottom = 12
 
-[node name="Label" type="Label" parent="Interact"]
+[node name="Label" type="Label" parent="HUD/Interact"]
 texture_filter = 1
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 23.0
 text = "Test"
 
-[node name="Notifs" type="Control" parent="."]
+[node name="Notifs" type="Control" parent="HUD"]
 layout_mode = 3
-anchors_preset = 2
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_left = 11.0
-offset_top = -340.0
-offset_right = 813.0
-offset_bottom = -10.0
-grow_vertical = 0
-script = ExtResource("5_8qub5")
-notif_prefab = ExtResource("6_ue5id")
-
-[node name="SubViewport" type="SubViewport" parent="Notifs"]
-transparent_bg = true
-size = Vector2i(1152, 648)
-
-[node name="VBoxContainer" type="VBoxContainer" parent="Notifs/SubViewport"]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 10.0
-offset_top = -10.0
-offset_right = 10.0
-offset_bottom = -10.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("5_8qub5")
+notif_prefab = ExtResource("6_ue5id")
+
+[node name="MarginContainer" type="MarginContainer" parent="HUD/Notifs"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HUD/Notifs/MarginContainer"]
+layout_mode = 2
 alignment = 2
 
-[node name="Sprite2D2" type="Sprite2D" parent="Notifs"]
-texture_filter = 1
-material = SubResource("ShaderMaterial_djecf")
-position = Vector2(565, 16)
-texture = SubResource("ViewportTexture_vknlh")
-
-[node name="Sprite2D" type="Sprite2D" parent="Notifs"]
-texture_filter = 1
-position = Vector2(565, 16)
-texture = SubResource("ViewportTexture_vknlh")
-
-[node name="Reticule" type="Control" parent="."]
+[node name="Reticule" type="Control" parent="HUD"]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 script = ExtResource("7_8qub5")
 
-[node name="Sprite2D2" type="Sprite2D" parent="Reticule"]
-modulate = Color(1, 1, 1, 0.26666668)
-texture_filter = 1
-material = SubResource("ShaderMaterial_vknlh")
-texture = ExtResource("9_vknlh")
-
-[node name="Sprite2D" type="Sprite2D" parent="Reticule"]
+[node name="Sprite2D" type="Sprite2D" parent="HUD/Reticule"]
 texture_filter = 1
 texture = ExtResource("4_qhbp1")
 
-[node name="Distance" type="Label" parent="Reticule"]
+[node name="Distance" type="Label" parent="HUD/Reticule"]
 texture_filter = 1
 layout_mode = 0
 offset_left = -16.0
@@ -125,7 +114,7 @@ offset_bottom = 29.0
 text = "---.-"
 horizontal_alignment = 2
 
-[node name="M" type="Label" parent="Reticule"]
+[node name="M" type="Label" parent="HUD/Reticule"]
 texture_filter = 1
 layout_mode = 0
 offset_left = 12.0

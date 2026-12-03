@@ -2,9 +2,9 @@ extends Node3D
 
 @onready var body = $".."
 @onready var primary_gun = $Gun
-@onready var interact_hud = $Interact
-@onready var notif_hud = $Notifs
-@onready var reticule_hud = $Reticule
+@onready var interact_hud = $HUD/Interact
+@onready var notif_hud = $HUD/Notifs
+@onready var reticule_hud = $HUD/Reticule
 
 @export var gun_offset : Node
 @export var secondary_gun : Node

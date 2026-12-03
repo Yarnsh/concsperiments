@@ -39,17 +39,17 @@ func _process(delta: float) -> void:
 		
 		var aabb = interactable.aabb
 		
-		if get_viewport().get_camera_3d().is_position_behind(interactable.model.to_global(aabb.position)):
+		if Globals.global_viewport.get_camera_3d().is_position_behind(interactable.model.to_global(aabb.position)):
 			hide()
 			return
-		var p0 = get_viewport().get_camera_3d().unproject_position(interactable.model.to_global(aabb.position))
+		var p0 = Globals.global_viewport.get_camera_3d().unproject_position(interactable.model.to_global(aabb.position))
 		var r = Rect2(p0, Vector2.ZERO)
 		
 		for mp in point_mult:
-			if get_viewport().get_camera_3d().is_position_behind(interactable.model.to_global(aabb.position + (aabb.size * mp))):
+			if Globals.global_viewport.get_camera_3d().is_position_behind(interactable.model.to_global(aabb.position + (aabb.size * mp))):
 				hide()
 				return
-			p0 = get_viewport().get_camera_3d().unproject_position(interactable.model.to_global(aabb.position + (aabb.size * mp)))
+			p0 = Globals.global_viewport.get_camera_3d().unproject_position(interactable.model.to_global(aabb.position + (aabb.size * mp)))
 			r = r.expand(p0)
 		
 		outline.position = r.position

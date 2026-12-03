@@ -2,7 +2,7 @@ extends Control
 
 const max_messages = 10
 @export var notif_prefab : PackedScene
-@onready var vbox = $SubViewport/VBoxContainer
+@onready var vbox = $MarginContainer/VBoxContainer
 
 func notify(msg):
 	var n = notif_prefab.instantiate()

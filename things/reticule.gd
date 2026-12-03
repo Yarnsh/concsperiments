@@ -8,4 +8,4 @@ func set_info(position, distance):
 	else:
 		dist_label.text = "%3.1f" % distance
 	
-	global_position = get_viewport().get_camera_3d().unproject_position(position)
+	global_position = Globals.global_viewport.get_camera_3d().unproject_position(position)

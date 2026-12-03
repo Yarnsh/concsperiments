@@ -1,5 +1,7 @@
 extends Node
 
+@onready var global_viewport = get_viewport()
+
 var nav = null
 var actors = []
 var interactables = []
