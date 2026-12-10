@@ -115,16 +115,6 @@ func switch_gun():
 		primary_gun.trigger_raise()
 		
 		notif_hud.notify("Connected to " + primary_gun.name)
-	
-	return # old switching code
-	if gun_offset == primary_gun and secondary_gun != null:
-		primary_gun.hide()
-		secondary_gun.show()
-		gun_offset = secondary_gun
-	elif gun_offset == secondary_gun:
-		primary_gun.show()
-		secondary_gun.hide()
-		gun_offset = primary_gun
 
 func input_pressed(action):
 	if action == "Fire":
@@ -133,6 +123,10 @@ func input_pressed(action):
 		switch_gun()
 	elif action == "Interact":
 		interact_hud.interact(body)
+	elif action == "Reload":
+		if gun_offset.reloadable:
+			gun_offset.reload()
+			# TODO animation stuff
 
 func _input(event):
 	if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:

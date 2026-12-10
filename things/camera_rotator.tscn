@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3 uid="uid://dbux6t1psgurc"]
+[gd_scene load_steps=14 format=3 uid="uid://dbux6t1psgurc"]
 
 [ext_resource type="Script" uid="uid://d1oldice8j1qh" path="res://scripts/camera_3d.gd" id="1_lligi"]
 [ext_resource type="PackedScene" uid="uid://ccwe7w8wx04s0" path="res://things/gun_silenced.tscn" id="2_xptlt"]
@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://q5ec0yb35x3f" path="res://things/notif_label.tscn" id="6_ue5id"]
 [ext_resource type="Script" uid="uid://c1n8boxw284r" path="res://things/reticule.gd" id="7_8qub5"]
 [ext_resource type="Shader" uid="uid://dw7qy8jgx3k61" path="res://shaders/blur_shadow.gdshader" id="8_ue5id"]
+[ext_resource type="AudioStream" uid="uid://cl481q34gbwff" path="res://sfx/boop.wav" id="8_xiv3o"]
 [ext_resource type="Script" uid="uid://uxbp8scu4wfs" path="res://things/ammo_count.gd" id="9_vknlh"]
 [ext_resource type="PackedScene" uid="uid://ccs3hu2yoaenw" path="res://things/bullet_ui.tscn" id="10_djecf"]
 
@@ -27,6 +28,7 @@ gun_offset = NodePath("Gun")
 cull_mask = 524287
 
 [node name="Gun" parent="." instance=ExtResource("2_xptlt")]
+reloadable = true
 
 [node name="Sprite2D2" type="Sprite2D" parent="."]
 texture_filter = 1
@@ -95,6 +97,11 @@ theme_override_constants/margin_bottom = 10
 layout_mode = 2
 alignment = 2
 
+[node name="TextIncoming" type="AudioStreamPlayer" parent="HUD/Notifs"]
+stream = ExtResource("8_xiv3o")
+volume_db = 12.381
+bus = &"SFX"
+
 [node name="Reticule" type="Control" parent="HUD"]
 layout_mode = 3
 anchors_preset = 0
@@ -109,21 +116,12 @@ texture = ExtResource("4_qhbp1")
 [node name="Distance" type="Label" parent="HUD/Reticule"]
 texture_filter = 1
 layout_mode = 0
-offset_left = -16.0
+offset_left = -60.0
 offset_top = 16.0
-offset_right = 11.0
-offset_bottom = 29.0
+offset_right = 26.0
+offset_bottom = 32.0
 text = "---.-"
 horizontal_alignment = 2
-
-[node name="M" type="Label" parent="HUD/Reticule"]
-texture_filter = 1
-layout_mode = 0
-offset_left = 12.0
-offset_top = 16.0
-offset_right = 35.0
-offset_bottom = 29.0
-text = "M"
 
 [node name="AmmoCount" type="Control" parent="HUD"]
 layout_mode = 3

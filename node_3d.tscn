@@ -1,4 +1,4 @@
-[gd_scene load_steps=28 format=3 uid="uid://xmfmc3f2t2tq"]
+[gd_scene load_steps=33 format=3 uid="uid://xmfmc3f2t2tq"]
 
 [ext_resource type="PackedScene" uid="uid://tx5oa36f5n0k" path="res://conc.blend" id="1_noarx"]
 [ext_resource type="Script" uid="uid://c3ylqjlw424qr" path="res://scripts/main.gd" id="1_r3fl7"]
@@ -23,6 +23,9 @@
 [ext_resource type="PackedScene" uid="uid://x4hd2nuv125s" path="res://things/machine_pistol_silenced_pickup.tscn" id="19_lggff"]
 [ext_resource type="PackedScene" uid="uid://drhuth7uuqoyf" path="res://things/gun_pickup.tscn" id="20_s0gvp"]
 [ext_resource type="PackedScene" uid="uid://cr77ly1axphf8" path="res://testing_things/soldier.fbx" id="24_5t8nk"]
+[ext_resource type="PackedScene" uid="uid://x75oqrtii043" path="res://models/sluce.blend" id="24_dhlwf"]
+[ext_resource type="Shader" uid="uid://dbfyx8uok54uj" path="res://shaders/point_light_flare.gdshader" id="25_j3e5s"]
+[ext_resource type="Texture2D" uid="uid://ybpei46de0dt" path="res://sprites/bright.png" id="26_nu31w"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_i0g27"]
 panorama = ExtResource("14_wlxy5")
@@ -50,6 +53,19 @@ agent_radius = 0.2
 agent_max_climb = 0.3
 agent_max_slope = 46.0
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6dubp"]
+resource_local_to_scene = true
+render_priority = -1
+shader = ExtResource("25_j3e5s")
+shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/texture_albedo = ExtResource("26_nu31w")
+shader_parameter/thing_size = 0.02
+
+[sub_resource type="QuadMesh" id="QuadMesh_kwkb4"]
+resource_local_to_scene = true
+material = SubResource("ShaderMaterial_6dubp")
+size = Vector2(0, 0)
+
 [node name="Node3D" type="Node3D"]
 script = ExtResource("1_r3fl7")
 
@@ -57,7 +73,7 @@ script = ExtResource("1_r3fl7")
 script = ExtResource("3_j3e5s")
 
 [node name="CharacterBody3D" parent="Player" instance=ExtResource("4_4arys")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.734304, 1.2751937, -62.876892)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.567215, 8.587823, -15.909821)
 health = 9999
 
 [node name="CameraRotator" parent="Player/CharacterBody3D" instance=ExtResource("5_6iypd")]
@@ -198,6 +214,14 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.669454, 0.6656589, -59.559
 
 [node name="DirectionalLight3D2" type="DirectionalLight3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 0.14746414, 0.9890674, 0, -0.9890674, 0.14746414, 0, 24.666546, 0)
+visible = false
 layers = 3
 
+[node name="sluce2" parent="." instance=ExtResource("24_dhlwf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41.954197, 0, 0)
+
+[node name="LightFlare-nm-nc" parent="sluce2/Sun" index="0"]
+mesh = SubResource("QuadMesh_kwkb4")
+
 [editable path="PatrolPath"]
+[editable path="sluce2"]

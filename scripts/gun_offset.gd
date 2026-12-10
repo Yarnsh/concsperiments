@@ -35,6 +35,7 @@ var gun_heat = 0.0
 
 @export var max_ammo = 7
 @onready var ammo = max_ammo
+@export var reloadable = false
 
 @export var auto = false
 @export var shot_delay = 0
@@ -118,6 +119,9 @@ func _update_reticule():
 func emit_noise():
 	for b in fire_noise.get_overlapping_bodies():
 		b.noise_alert({"source": character})
+
+func reload():
+	ammo = max_ammo
 
 func fire_held():
 	if auto:
