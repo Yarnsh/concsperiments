@@ -75,7 +75,7 @@ func path_next_node():
 	if path != null:
 		path_idx += path_dir
 		if path_idx < 0 or path_idx >= len(path.points):
-			if path.pingpong:
+			if path.ping_pong:
 				path_dir = -path_dir
 				path_idx += path_dir * 2
 			elif path.loop:

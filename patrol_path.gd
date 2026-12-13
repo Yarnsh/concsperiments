@@ -3,7 +3,7 @@ extends Node3D
 signal done
 
 @export var loop = false
-@export var pingpong = false
+@export var ping_pong = false
 
 var points = []
 
