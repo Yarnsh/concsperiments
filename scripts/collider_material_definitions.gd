@@ -30,7 +30,14 @@ const defs = {
 	"wood": {
 		"floor_angle": deg_to_rad(15),
 		"bullet_hole": "res://vfx/wood_bullet_hole_decal.tscn",
+		"hit_vfx": "res://vfx/wood_hit_effect.tscn",
 		"footstep_sfx": "res://sfx/wood_footstep.wav"
+	},
+	"grass": {
+		"floor_angle": deg_to_rad(40),
+		"landing_friction": 30.0,
+		"bullet_hole": null,
+		"hit_vfx": "res://vfx/grass_hit_effect.tscn"
 	},
 	"shiny": {
 		"floor_angle": deg_to_rad(5),

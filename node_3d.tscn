@@ -1,4 +1,4 @@
-[gd_scene load_steps=27 format=3 uid="uid://xmfmc3f2t2tq"]
+[gd_scene load_steps=31 format=3 uid="uid://xmfmc3f2t2tq"]
 
 [ext_resource type="Script" uid="uid://c3ylqjlw424qr" path="res://scripts/main.gd" id="1_r3fl7"]
 [ext_resource type="Script" uid="uid://pgxe6h3lm6a0" path="res://player.gd" id="3_j3e5s"]
@@ -7,6 +7,8 @@
 [ext_resource type="PackedScene" uid="uid://qgrir1kg2njo" path="res://things/rain_system.tscn" id="6_tereu"]
 [ext_resource type="PackedScene" uid="uid://dab444876sphj" path="res://things/wall_avoid_ray.tscn" id="7_6iypd"]
 [ext_resource type="Script" uid="uid://c7lix40bpjj45" path="res://navigation.gd" id="11_cdqbm"]
+[ext_resource type="Shader" uid="uid://dbfyx8uok54uj" path="res://shaders/point_light_flare.gdshader" id="11_dhlwf"]
+[ext_resource type="Texture2D" uid="uid://ybpei46de0dt" path="res://sprites/bright.png" id="12_5t8nk"]
 [ext_resource type="PackedScene" uid="uid://dishrhhaajd40" path="res://things/npc.tscn" id="13_imku0"]
 [ext_resource type="Script" uid="uid://bar383x8ed1bu" path="res://npc_brain.gd" id="14_tcnuu"]
 [ext_resource type="Texture2D" uid="uid://c1sy7p5vt4kw4" path="res://dramatic-sunset-2089-30k-hdri-panoramas_7932_max-x1920.jpg" id="14_wlxy5"]
@@ -49,6 +51,19 @@ agent_radius = 0.2
 agent_max_climb = 0.3
 agent_max_slope = 46.0
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6dubp"]
+resource_local_to_scene = true
+render_priority = -1
+shader = ExtResource("11_dhlwf")
+shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/texture_albedo = ExtResource("12_5t8nk")
+shader_parameter/thing_size = 0.08
+
+[sub_resource type="QuadMesh" id="QuadMesh_kwkb4"]
+resource_local_to_scene = true
+material = SubResource("ShaderMaterial_6dubp")
+size = Vector2(0, 0)
+
 [node name="Node3D" type="Node3D"]
 script = ExtResource("1_r3fl7")
 
@@ -79,6 +94,12 @@ script = ExtResource("11_cdqbm")
 
 [node name="sluce2" parent="NavigationRegion3D" instance=ExtResource("24_dhlwf")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41.954197, 0, 0)
+
+[node name="LightFlare-nm-nc" parent="NavigationRegion3D/sluce2/zSun" index="0"]
+mesh = SubResource("QuadMesh_kwkb4")
+
+[node name="tree_trunk_Tree_col" parent="NavigationRegion3D/sluce2/tree_trunk_Tree" index="0"]
+material_name = "wood"
 
 [node name="Node3D" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4260223, 29.91207)
@@ -196,4 +217,5 @@ transform = Transform3D(1, 0, 0, 0, 0.14746414, 0.9890674, 0, -0.9890674, 0.1474
 visible = false
 layers = 3
 
+[editable path="NavigationRegion3D/sluce2"]
 [editable path="PatrolPath"]

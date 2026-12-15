@@ -1,6 +1,6 @@
 [gd_scene load_steps=2 format=3 uid="uid://ct8i7r3jv3lq5"]
 
-[ext_resource type="Texture2D" uid="uid://bmvfyu8t8uae6" path="res://flare.png" id="1_gttyw"]
+[ext_resource type="Texture2D" uid="uid://oljvnkpm6mal" path="res://hole_concrete.png" id="1_gttyw"]
 
 [node name="Node3D" type="Node3D"]
 
