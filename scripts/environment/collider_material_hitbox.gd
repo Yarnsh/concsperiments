@@ -20,7 +20,7 @@ func _ready() -> void:
 		body_collider = true
 		skeleton = bone_attachment.get_skeleton()
 	var ml = get_parent().name.rsplit("_", true, 1)
-	if ml.size() > 1:
+	if material_name == "unknown" and ml.size() > 1:
 		material_name = ml[1]
 	
 	var def = ColliderMaterialDefinitions.defs.get(material_name, {})

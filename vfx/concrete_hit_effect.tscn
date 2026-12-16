@@ -49,6 +49,7 @@ stream = ExtResource("4_4nnvw")
 unit_size = 2.0
 max_db = 0.0
 autoplay = true
+bus = &"SFX"
 attenuation_filter_cutoff_hz = 20500.0
 attenuation_filter_db = 0.0
 

@@ -101,6 +101,9 @@ mesh = SubResource("QuadMesh_kwkb4")
 [node name="tree_trunk_Tree_col" parent="NavigationRegion3D/sluce2/tree_trunk_Tree" index="0"]
 material_name = "wood"
 
+[node name="jeep_Jeep_col" parent="NavigationRegion3D/sluce2/jeep_Jeep" index="0"]
+material_name = "metal"
+
 [node name="Node3D" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4260223, 29.91207)
 

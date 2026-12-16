@@ -33,7 +33,7 @@ shader_parameter/albedo_tex = ExtResource("2_bamjw")
 material = SubResource("ShaderMaterial_4nnvw")
 size = Vector2(0.05, 0.05)
 
-[node name="ConcreteHitEffect" type="GPUParticles3D"]
+[node name="HollowMetalHitEffect" type="GPUParticles3D"]
 layers = 2
 cast_shadow = 0
 emitting = false
@@ -46,9 +46,10 @@ script = ExtResource("3_sxeux")
 
 [node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="."]
 stream = ExtResource("4_qiyhp")
-unit_size = 5.0
+unit_size = 4.0
 max_db = 0.0
 autoplay = true
+bus = &"SFX"
 attenuation_filter_cutoff_hz = 20500.0
 attenuation_filter_db = 0.0
 

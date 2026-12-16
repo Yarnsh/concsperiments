@@ -3,7 +3,7 @@
 [ext_resource type="Shader" uid="uid://bojhnlp05h7ps" path="res://vfx/particle.gdshader" id="1_gp2j7"]
 [ext_resource type="Texture2D" uid="uid://oujdbm3thhjh" path="res://sprites/blade_of_grass.png" id="2_gp2j7"]
 [ext_resource type="Script" uid="uid://xim1e6ugw1fp" path="res://vfx/concrete_hit_effect.gd" id="3_g7uop"]
-[ext_resource type="AudioStream" uid="uid://b1c51k1alsbrt" path="res://sfx/concrete_shot.wav" id="4_8q1ec"]
+[ext_resource type="AudioStream" uid="uid://cq6s08yplpxj0" path="res://sfx/grass_hit.wav" id="4_gp2j7"]
 
 [sub_resource type="Curve" id="Curve_gp2j7"]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -2.8825328, 0.0, 0, 0]
@@ -46,10 +46,11 @@ draw_pass_1 = SubResource("QuadMesh_25y7l")
 script = ExtResource("3_g7uop")
 
 [node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="."]
-stream = ExtResource("4_8q1ec")
+stream = ExtResource("4_gp2j7")
 unit_size = 2.0
 max_db = 0.0
 autoplay = true
+bus = &"SFX"
 attenuation_filter_cutoff_hz = 20500.0
 attenuation_filter_db = 0.0
 

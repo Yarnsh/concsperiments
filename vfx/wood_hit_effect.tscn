@@ -3,7 +3,7 @@
 [ext_resource type="Shader" uid="uid://bojhnlp05h7ps" path="res://vfx/particle.gdshader" id="1_1tr8h"]
 [ext_resource type="Texture2D" uid="uid://56qf8cq00hld" path="res://sprites/wood_chip.png" id="1_s68xj"]
 [ext_resource type="Script" uid="uid://xim1e6ugw1fp" path="res://vfx/concrete_hit_effect.gd" id="3_aa82a"]
-[ext_resource type="AudioStream" uid="uid://b1c51k1alsbrt" path="res://sfx/concrete_shot.wav" id="4_xyosr"]
+[ext_resource type="AudioStream" uid="uid://mla0802h2m2s" path="res://sfx/wood_hit.wav" id="4_1tr8h"]
 
 [sub_resource type="Shader" id="Shader_s68xj"]
 code = "// NOTE: Shader automatically converted from Redot Engine LTS 26.1.stable's ParticleProcessMaterial.
@@ -414,10 +414,11 @@ draw_pass_1 = SubResource("QuadMesh_aa82a")
 script = ExtResource("3_aa82a")
 
 [node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="."]
-stream = ExtResource("4_xyosr")
+stream = ExtResource("4_1tr8h")
 unit_size = 2.0
 max_db = 0.0
 autoplay = true
+bus = &"SFX"
 attenuation_filter_cutoff_hz = 20500.0
 attenuation_filter_db = 0.0
 
