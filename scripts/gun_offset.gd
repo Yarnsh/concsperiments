@@ -16,6 +16,7 @@ var offsets = []
 @onready var heat_haze_effect = $Offset/GunFinal/gun/HeatHaze
 @onready var shot_sfx = $ShotSFX
 @onready var fire_noise = $FireNoise
+@onready var model_anim = $Offset/GunFinal/gun/Model/AnimationPlayer
 
 @onready var shooter = $Offset/GunFinal/gun/HitRay
 
@@ -132,6 +133,8 @@ func fire():
 		shot_time = Time.get_ticks_msec()
 		shooter.fire()
 		muzzle_flash_anim.play("flash")
+		model_anim.stop()
+		model_anim.play("Fire")
 		shot_sfx.play()
 		recoil_offset.shot_fired()
 		gun_heat += 0.05

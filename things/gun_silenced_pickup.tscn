@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bkhd0xpmv32s2" path="res://gun_pickup.gd" id="1_av280"]
 [ext_resource type="PackedScene" uid="uid://ccwe7w8wx04s0" path="res://things/gun_silenced.tscn" id="2_av280"]
-[ext_resource type="PackedScene" uid="uid://cqdvsku2px540" path="res://SnW39-2.blend" id="3_8l61n"]
+[ext_resource type="PackedScene" uid="uid://cqdvsku2px540" path="res://models/SnW39-2.blend" id="3_8l61n"]
 [ext_resource type="Script" uid="uid://kt0sxho0huou" path="res://interactable.gd" id="4_nq2sb"]
 [ext_resource type="AudioStream" uid="uid://br0ns2xi4wox3" path="res://sfx/wood_footstep.wav" id="5_0nx3h"]
 
@@ -23,22 +23,19 @@ prefab = ExtResource("2_av280")
 [node name="SnW39-2" parent="." instance=ExtResource("3_8l61n")]
 transform = Transform3D(0.040000014, 0, 0, 0, 0.040000014, 0, 0, 0, 0.04, 0.0075593106, 0.016800448, 0.0064050555)
 
-[node name="Cube" parent="SnW39-2" index="0"]
-layers = 3
-
-[node name="Plane" parent="SnW39-2" index="1"]
+[node name="Plane" parent="SnW39-2" index="0"]
 visible = false
 
-[node name="Plane_001" parent="SnW39-2" index="2"]
+[node name="Plane_001" parent="SnW39-2" index="1"]
 visible = false
 
-[node name="Plane_002" parent="SnW39-2" index="3"]
+[node name="Plane_002" parent="SnW39-2" index="2"]
 visible = false
 
-[node name="Plane_003" parent="SnW39-2" index="4"]
+[node name="Plane_003" parent="SnW39-2" index="3"]
 visible = false
 
-[node name="Cylinder" parent="SnW39-2" index="5"]
+[node name="Cylinder" parent="SnW39-2" index="4"]
 layers = 3
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
@@ -52,7 +49,7 @@ shape = SubResource("BoxShape3D_od2hg")
 [node name="Interactor" type="Node3D" parent="." node_paths=PackedStringArray("to_interact", "meshs")]
 script = ExtResource("4_nq2sb")
 to_interact = NodePath("..")
-meshs = [NodePath("../SnW39-2/Cube"), NodePath("../SnW39-2/Cylinder")]
+meshs = [NodePath("../SnW39-2/Armature/Skeleton3D/Cube"), NodePath("../SnW39-2/Cylinder")]
 text = "Gun (Silenced)"
 
 [node name="CollisionSFX" type="AudioStreamPlayer3D" parent="."]

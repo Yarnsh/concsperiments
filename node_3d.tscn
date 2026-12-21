@@ -1,4 +1,4 @@
-[gd_scene load_steps=31 format=3 uid="uid://xmfmc3f2t2tq"]
+[gd_scene load_steps=35 format=3 uid="uid://xmfmc3f2t2tq"]
 
 [ext_resource type="Script" uid="uid://c3ylqjlw424qr" path="res://scripts/main.gd" id="1_r3fl7"]
 [ext_resource type="Script" uid="uid://pgxe6h3lm6a0" path="res://player.gd" id="3_j3e5s"]
@@ -64,6 +64,32 @@ resource_local_to_scene = true
 material = SubResource("ShaderMaterial_6dubp")
 size = Vector2(0, 0)
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_mpxsi"]
+resource_local_to_scene = true
+render_priority = -1
+shader = ExtResource("11_dhlwf")
+shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/texture_albedo = ExtResource("12_5t8nk")
+shader_parameter/thing_size = 20.371832275390627
+
+[sub_resource type="QuadMesh" id="QuadMesh_dytcx"]
+resource_local_to_scene = true
+material = SubResource("ShaderMaterial_mpxsi")
+size = Vector2(0, 0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_nx8rx"]
+resource_local_to_scene = true
+render_priority = -1
+shader = ExtResource("11_dhlwf")
+shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/texture_albedo = ExtResource("12_5t8nk")
+shader_parameter/thing_size = 20.371832275390627
+
+[sub_resource type="QuadMesh" id="QuadMesh_cq8vt"]
+resource_local_to_scene = true
+material = SubResource("ShaderMaterial_nx8rx")
+size = Vector2(0, 0)
+
 [node name="Node3D" type="Node3D"]
 script = ExtResource("1_r3fl7")
 
@@ -103,6 +129,12 @@ material_name = "wood"
 
 [node name="jeep_Jeep_col" parent="NavigationRegion3D/sluce2/jeep_Jeep" index="0"]
 material_name = "metal"
+
+[node name="LightFlare-nm-nc" parent="NavigationRegion3D/sluce2/zSpot" index="0"]
+mesh = SubResource("QuadMesh_dytcx")
+
+[node name="LightFlare-nm-nc" parent="NavigationRegion3D/sluce2/zSpot_001" index="0"]
+mesh = SubResource("QuadMesh_cq8vt")
 
 [node name="Node3D" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4260223, 29.91207)
@@ -219,6 +251,18 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.669454, 0.6656589, -59.559
 transform = Transform3D(1, 0, 0, 0, 0.14746414, 0.9890674, 0, -0.9890674, 0.14746414, 0, 24.666546, 0)
 visible = false
 layers = 3
+
+[node name="MachinePistolPickup3" parent="." instance=ExtResource("17_tuemg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 79.211685, 7.735849, 28.494984)
+
+[node name="MachinePistolSilencedPickup" parent="." instance=ExtResource("19_lggff")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 78.66463, 7.6600704, 30.426592)
+
+[node name="GunPickup3" parent="." instance=ExtResource("20_s0gvp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 80.25222, 7.735925, 28.919296)
+
+[node name="GunPickup4" parent="." instance=ExtResource("18_jsnrv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 80.40576, 7.736783, 30.343197)
 
 [editable path="NavigationRegion3D/sluce2"]
 [editable path="PatrolPath"]

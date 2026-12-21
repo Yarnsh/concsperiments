@@ -209,7 +209,7 @@ process_material = SubResource("ParticleProcessMaterial_imku0")
 draw_pass_1 = SubResource("QuadMesh_3v7ru")
 script = ExtResource("12_uct4h")
 
-[node name="mac10" parent="Offset/GunFinal/gun" instance=ExtResource("13_aoivc")]
+[node name="Model" parent="Offset/GunFinal/gun" instance=ExtResource("13_aoivc")]
 transform = Transform3D(-0.040000014, -1.8626451e-09, -3.4969119e-09, -1.8626451e-09, 0.040000014, 0, 3.496911e-09, 0, -0.04, 0.010490052, 0.022406265, 0.046875626)
 
 [node name="Flash" parent="Offset/GunFinal/gun" instance=ExtResource("13_htqqr")]
@@ -225,5 +225,3 @@ monitorable = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="FireNoise"]
 shape = SubResource("SphereShape3D_htqqr")
-
-[editable path="Offset/GunFinal/gun/mac10"]

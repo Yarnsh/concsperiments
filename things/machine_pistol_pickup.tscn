@@ -23,7 +23,7 @@ prefab = ExtResource("2_go2yh")
 [node name="mac10" parent="." instance=ExtResource("3_ekqef")]
 transform = Transform3D(0.04, 0, 0, 0, 0.04, 0, 0, 0, 0.04, 0, 0, 0)
 
-[node name="Cylinder" parent="mac10" index="1"]
+[node name="Silencer" parent="mac10/Armature/Skeleton3D" index="1"]
 visible = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
@@ -37,7 +37,7 @@ shape = SubResource("BoxShape3D_jsnrv")
 [node name="Interactor" type="Node3D" parent="." node_paths=PackedStringArray("to_interact", "meshs")]
 script = ExtResource("4_51ag0")
 to_interact = NodePath("..")
-meshs = [NodePath("../mac10/Cube_001")]
+meshs = [NodePath("../mac10/Armature/Skeleton3D/Gun")]
 text = "Machine Pistol"
 
 [node name="CollisionSFX" type="AudioStreamPlayer3D" parent="."]
