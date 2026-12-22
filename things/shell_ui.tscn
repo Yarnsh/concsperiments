@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://c7bvkgprr44j"]
+
+[ext_resource type="Texture2D" uid="uid://cucaj4frcj1r8" path="res://sprites/ui_shell.png" id="1_7qlcp"]
+
+[node name="ShellUI" type="TextureRect"]
+texture_filter = 1
+texture = ExtResource("1_7qlcp")

@@ -1,6 +1,7 @@
-[gd_scene load_steps=22 format=3 uid="uid://dxaohoises07"]
+[gd_scene load_steps=23 format=3 uid="uid://dxaohoises07"]
 
 [ext_resource type="Script" uid="uid://bexex0b4g7wrc" path="res://scripts/gun_offset.gd" id="1_utqba"]
+[ext_resource type="PackedScene" uid="uid://ccs3hu2yoaenw" path="res://things/bullet_ui.tscn" id="2_01e4j"]
 [ext_resource type="AudioStream" uid="uid://b6yfnisxhgpjf" path="res://sfx/gunshot.wav" id="2_lt0ud"]
 [ext_resource type="Script" uid="uid://b3ynq4xq1au8l" path="res://scripts/walk_offset_animator.gd" id="3_01e4j"]
 [ext_resource type="Script" uid="uid://dgleps8nnajih" path="res://things/raise_offset.gd" id="3_lt0ud"]
@@ -148,6 +149,7 @@ radius = 20.0
 [node name="MachinePistol" type="Node3D"]
 script = ExtResource("1_utqba")
 pickup_prefab_path = &"res://things/machine_pistol_pickup.tscn"
+ammo_icon = ExtResource("2_01e4j")
 max_ammo = 40
 auto = true
 shot_delay = 40

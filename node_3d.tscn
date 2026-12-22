@@ -1,4 +1,4 @@
-[gd_scene load_steps=35 format=3 uid="uid://xmfmc3f2t2tq"]
+[gd_scene load_steps=36 format=3 uid="uid://xmfmc3f2t2tq"]
 
 [ext_resource type="Script" uid="uid://c3ylqjlw424qr" path="res://scripts/main.gd" id="1_r3fl7"]
 [ext_resource type="Script" uid="uid://pgxe6h3lm6a0" path="res://player.gd" id="3_j3e5s"]
@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://dbux6t1psgurc" path="res://things/camera_rotator.tscn" id="5_6iypd"]
 [ext_resource type="PackedScene" uid="uid://qgrir1kg2njo" path="res://things/rain_system.tscn" id="6_tereu"]
 [ext_resource type="PackedScene" uid="uid://dab444876sphj" path="res://things/wall_avoid_ray.tscn" id="7_6iypd"]
+[ext_resource type="PackedScene" uid="uid://c8qi6tjugq1ev" path="res://things/shotgun_pickup.tscn" id="8_5t8nk"]
 [ext_resource type="Script" uid="uid://c7lix40bpjj45" path="res://navigation.gd" id="11_cdqbm"]
 [ext_resource type="Shader" uid="uid://dbfyx8uok54uj" path="res://shaders/point_light_flare.gdshader" id="11_dhlwf"]
 [ext_resource type="Texture2D" uid="uid://ybpei46de0dt" path="res://sprites/bright.png" id="12_5t8nk"]
@@ -235,18 +236,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.065102, 0, -15.807217)
 [node name="PathPoint6" parent="PatrolPath" instance=ExtResource("16_tuemg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.0703964, 0, -15.807217)
 
-[node name="MachinePistolPickup" parent="." instance=ExtResource("17_tuemg")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.830883, 0.8246455, -59.983334)
-
-[node name="GunPickup" parent="." instance=ExtResource("18_jsnrv")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.36655, 0.64786804, -61.066563)
-
-[node name="MachinePistolPickup2" parent="." instance=ExtResource("19_lggff")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.319683, 0.7570579, -59.24218)
-
-[node name="GunPickup2" parent="." instance=ExtResource("20_s0gvp")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.669454, 0.6656589, -59.559097)
-
 [node name="DirectionalLight3D2" type="DirectionalLight3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 0.14746414, 0.9890674, 0, -0.9890674, 0.14746414, 0, 24.666546, 0)
 visible = false
@@ -263,6 +252,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 80.25222, 7.735925, 28.919296
 
 [node name="GunPickup4" parent="." instance=ExtResource("18_jsnrv")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 80.40576, 7.736783, 30.343197)
+
+[node name="ShotgunPickup" parent="." instance=ExtResource("8_5t8nk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 78.534256, 8.134302, 29.163723)
 
 [editable path="NavigationRegion3D/sluce2"]
 [editable path="PatrolPath"]

@@ -3,6 +3,8 @@ extends Node3D
 @export var pickup_prefab_path : StringName
 var pickup_prefab = null
 
+@export var ammo_icon : PackedScene
+
 @onready var character = $"../.."
 @onready var offsets_parent = $Offset
 var offsets = []

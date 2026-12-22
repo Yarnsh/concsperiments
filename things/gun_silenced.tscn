@@ -1,6 +1,7 @@
-[gd_scene load_steps=22 format=3 uid="uid://ccwe7w8wx04s0"]
+[gd_scene load_steps=23 format=3 uid="uid://ccwe7w8wx04s0"]
 
 [ext_resource type="Script" uid="uid://bexex0b4g7wrc" path="res://scripts/gun_offset.gd" id="1_t4pvo"]
+[ext_resource type="PackedScene" uid="uid://ccs3hu2yoaenw" path="res://things/bullet_ui.tscn" id="2_rfq6a"]
 [ext_resource type="AudioStream" uid="uid://dwxbd77s712hh" path="res://sfx/gunshot_silenced.wav" id="2_t4pvo"]
 [ext_resource type="Script" uid="uid://dgleps8nnajih" path="res://things/raise_offset.gd" id="3_uttkr"]
 [ext_resource type="Script" uid="uid://b3ynq4xq1au8l" path="res://scripts/walk_offset_animator.gd" id="4_oqsq4"]
@@ -148,6 +149,7 @@ radius = 10.0
 [node name="Gun" type="Node3D"]
 script = ExtResource("1_t4pvo")
 pickup_prefab_path = &"res://things/gun_silenced_pickup.tscn"
+ammo_icon = ExtResource("2_rfq6a")
 shot_delay = 50
 
 [node name="ShotSFX" type="AudioStreamPlayer3D" parent="."]
@@ -205,9 +207,6 @@ visible = false
 
 [node name="Plane_003" parent="Offset/GunFinal/gun/Model" index="3"]
 visible = false
-
-[node name="Cylinder" parent="Offset/GunFinal/gun/Model" index="4"]
-layers = 3
 
 [node name="HitRay" parent="Offset/GunFinal/gun" instance=ExtResource("13_5osy8")]
 transform = Transform3D(1.0000001, -2.9802322e-08, 0, 2.9802322e-08, 1.0000001, 0, 0, 0, 1, 0.0106139295, 0.06019461, -0.36452997)

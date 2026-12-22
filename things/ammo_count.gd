@@ -4,6 +4,12 @@ extends Control
 
 @onready var bullet_parent = $MarginContainer/VBoxContainer
 
+func set_image(bi):
+	if bi != bullet_image:
+		for c in bullet_parent.get_children():
+			bullet_parent.remove_child(c)
+	bullet_image = bi
+
 func set_ammo_count(count):
 	var diff = count - bullet_parent.get_child_count()
 	while diff != 0:

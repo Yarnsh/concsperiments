@@ -1,0 +1,55 @@
+[gd_scene load_steps=9 format=3 uid="uid://c8qi6tjugq1ev"]
+
+[ext_resource type="Script" uid="uid://bkhd0xpmv32s2" path="res://gun_pickup.gd" id="1_qvhhx"]
+[ext_resource type="PackedScene" uid="uid://ckag7oq4o8vcg" path="res://things/shotgun.tscn" id="2_qvhhx"]
+[ext_resource type="Script" uid="uid://kt0sxho0huou" path="res://interactable.gd" id="4_le4o8"]
+[ext_resource type="PackedScene" uid="uid://cvt5lpme6vl3s" path="res://models/pump_shotgun.blend" id="5_qvhhx"]
+[ext_resource type="AudioStream" uid="uid://br0ns2xi4wox3" path="res://sfx/wood_footstep.wav" id="5_u8tpd"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rnq13"]
+size = Vector3(0.07421875, 0.085998535, 0.90805817)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_j73kf"]
+size = Vector3(0.03515625, 0.5196991, 0.080207825)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_le4o8"]
+size = Vector3(0.03515625, 0.33223724, 0.080207825)
+
+[node name="ShotgunPickup" type="RigidBody3D"]
+collision_layer = 0
+continuous_cd = true
+contact_monitor = true
+max_contacts_reported = 1
+script = ExtResource("1_qvhhx")
+prefab = ExtResource("2_qvhhx")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.048187256, -0.10552597)
+shape = SubResource("BoxShape3D_rnq13")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.30885097, 0.9511104, 0, -0.9511104, 0.30885097, 0, -0.034618773, 0.5788707)
+shape = SubResource("BoxShape3D_j73kf")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.08134706, 0.99668586, 0, -0.99668586, 0.08134706, 0, -0.02391511, 0.672291)
+shape = SubResource("BoxShape3D_le4o8")
+
+[node name="Interactor" type="Node3D" parent="." node_paths=PackedStringArray("to_interact", "meshs")]
+script = ExtResource("4_le4o8")
+to_interact = NodePath("..")
+meshs = [NodePath("../Model/Armature/Skeleton3D/Shotgun")]
+text = "Shotgun"
+
+[node name="CollisionSFX" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("5_u8tpd")
+volume_db = -5.0
+bus = &"SFX"
+
+[node name="Model" parent="." instance=ExtResource("5_qvhhx")]
+transform = Transform3D(0.18000007, -7.450581e-09, 0, 7.450581e-09, 0.18000007, 0, 0, 0, 0.18, -0.0029732697, -0.016862243, 0.15398455)
+
+[node name="Plane" parent="Model" index="0"]
+visible = false
+
+[editable path="Model"]

@@ -29,6 +29,7 @@ func _ready() -> void:
 	call_deferred("add_gun_exceptions", primary_gun)
 	if secondary_gun != null:
 		call_deferred("add_gun_exceptions", secondary_gun)
+	ammo_hud.set_image(primary_gun.ammo_icon)
 
 func add_gun_exceptions(gun):
 	gun.add_exceptions(body.model.colliders.get_all_colliders())
@@ -82,6 +83,7 @@ func pickup_gun(pickup):
 	
 	var g = pickup.prefab.instantiate()
 	add_child(g)
+	ammo_hud.set_image(g.ammo_icon)
 	if pickup.ammo >= 0:
 		g.ammo = pickup.ammo
 	secondary_gun = g
@@ -105,6 +107,7 @@ func drop_secondary():
 		secondary_gun.hide()
 		secondary_gun.queue_free()
 		secondary_gun = null
+		ammo_hud.set_image(primary_gun.ammo_icon)
 
 func switch_gun():
 	# not sure if I want gun switching, for now its just a secondary drop
