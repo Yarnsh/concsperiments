@@ -11,7 +11,10 @@ func _ready() -> void:
 	bullet_impact_noise_params.shape.radius = 5.0
 	tracers = get_node_or_null("Tracers")
 
-func fire():
+func fire(h_spread, v_spread):
+	rotation.y = (randf() - 0.5) * h_spread
+	rotation.x = (randf() - 0.5) * v_spread
+	
 	force_raycast_update()
 	var dist = -1
 	if is_colliding():
@@ -55,3 +58,6 @@ func fire():
 	
 	if tracers != null:
 		tracers.emit(dist)
+	
+	# TODO: remove this when reticule stuff doesnt rely on HitRay
+	rotation = Vector3.ZERO

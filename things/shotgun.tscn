@@ -149,6 +149,9 @@ radius = 20.0
 script = ExtResource("1_c42a7")
 pickup_prefab_path = &"res://things/machine_pistol_pickup.tscn"
 max_ammo = 6
+pellets = 16
+h_spead = 0.1
+v_spead = 0.1
 auto = true
 shot_delay = 300
 
@@ -186,8 +189,8 @@ script = ExtResource("7_k2jd5")
 
 [node name="RecoilOffsetLate" type="Node3D" parent="Offset"]
 script = ExtResource("8_jinhu")
-recoil_per_shot = 0.15
-recoil_offset = Vector3(0, 0.03, 0.1)
+recoil_per_shot = 1.5
+recoil_offset = Vector3(0, 0.03, 0.3)
 recoil_rotation = Vector3(0.3, 0, 0)
 spread_offsets = Array[Vector3]([Vector3(0, 0, 0.05), Vector3(0, 0, 0.03), Vector3(0, 0, 0.07)])
 spread_rotations = Array[Vector3]([Vector3(0.02, 0.02, 0), Vector3(0.03, 0.04, 0), Vector3(0.015, -0.05, 0), Vector3(-0.02, 0.01, 0)])
@@ -198,28 +201,28 @@ spread_rotations = Array[Vector3]([Vector3(0.02, 0.02, 0), Vector3(0.03, 0.04, 0
 transform = Transform3D(0.9848077, -0.17364818, 0, 0.17364818, 0.9848077, 0, 0, 0, 1, 0, 0, 0)
 
 [node name="Flash" parent="Offset/GunFinal/gun" instance=ExtResource("9_38j2j")]
-transform = Transform3D(1.0000008, -1.3411045e-07, 0, 1.3411045e-07, 1.0000008, 0, 0, 0, 3, -0.00021550804, 0.09328368, -1.1696066)
+transform = Transform3D(1.0000014, -1.3411045e-07, 0, 1.3411045e-07, 1.0000014, 0, 0, 0, 3, -0.0031887703, 0.076421484, -1.015622)
 
 [node name="HitRay" parent="Offset/GunFinal/gun" instance=ExtResource("10_63s8l")]
-transform = Transform3D(1.0000005, -4.4703484e-08, 0, 4.4703484e-08, 1.0000005, 0, 0, 0, 1, 6.489828e-05, 0.093145, -0.7361456)
+transform = Transform3D(1.0000011, -8.940697e-08, 0, 8.940697e-08, 1.0000011, 0, 0, 0, 1, -0.002908349, 0.07628283, -0.58216107)
 
 [node name="Tracers" parent="Offset/GunFinal/gun/HitRay" instance=ExtResource("11_fe48m")]
 
 [node name="HeatHaze" type="GPUParticles3D" parent="Offset/GunFinal/gun"]
-transform = Transform3D(1.0000005, -4.4703484e-08, 0, 4.4703484e-08, 1.0000005, 0, 0, 0, 1, 6.489828e-05, 0.093145, -0.7361456)
+transform = Transform3D(1.0000011, -8.940697e-08, 0, 8.940697e-08, 1.0000011, 0, 0, 0, 1, -0.002908349, 0.07628283, -0.58216107)
 cast_shadow = 0
 process_material = SubResource("ParticleProcessMaterial_imku0")
 draw_pass_1 = SubResource("QuadMesh_3v7ru")
 script = ExtResource("13_dd4vf")
 
 [node name="Model" parent="Offset/GunFinal/gun" instance=ExtResource("14_c42a7")]
-transform = Transform3D(0.18, 0, 0, 0, 0.18, 0, 0, 0, 0.18, 0, 0, 0)
+transform = Transform3D(0.18000007, -7.450581e-09, 0, 7.450581e-09, 0.18000007, 0, 0, 0, 0.18, -0.0029732697, -0.016862243, 0.15398455)
 
 [node name="Plane" parent="Offset/GunFinal/gun/Model" index="0"]
 visible = false
 
 [node name="Muzzle" type="Node3D" parent="Offset/GunFinal"]
-transform = Transform3D(0.9848077, -0.17364818, 0, 0.17364818, 0.9848077, 0, 0, 0, 1, 0.00041399896, 0.06099859, -0.19699997)
+transform = Transform3D(0.9848077, -0.17364818, 0, 0.17364818, 0.9848077, 0, 0, 0, 1, 0.00041399896, 0.07584366, -0.5919056)
 
 [node name="FireNoise" type="Area3D" parent="."]
 collision_layer = 0

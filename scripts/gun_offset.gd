@@ -35,6 +35,9 @@ var last_aim_dist = -1.0
 var gun_heat = 0.0
 
 @export var max_ammo = 7
+@export var pellets = 1
+@export var h_spead = 0.0
+@export var v_spead = 0.0
 @onready var ammo = max_ammo
 @export var reloadable = false
 
@@ -131,7 +134,10 @@ func fire_held():
 func fire():
 	if Time.get_ticks_msec() > shot_time + shot_delay and ammo > 0:
 		shot_time = Time.get_ticks_msec()
-		shooter.fire()
+		
+		for i in pellets:
+			shooter.fire(h_spead, v_spead)
+		
 		muzzle_flash_anim.play("flash")
 		model_anim.stop()
 		model_anim.play("Fire")
