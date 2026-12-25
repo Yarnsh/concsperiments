@@ -133,12 +133,12 @@ func fire_held():
 	if auto:
 		fire()
 
-func fire():
+func fire(target = null, extra_spread = 0):
 	if Time.get_ticks_msec() > shot_time + shot_delay and ammo > 0:
 		shot_time = Time.get_ticks_msec()
 		
 		for i in pellets:
-			shooter.fire(h_spead, v_spead)
+			shooter.fire(h_spead, v_spead, target, extra_spread)
 		
 		muzzle_flash_anim.play("flash")
 		model_anim.stop()

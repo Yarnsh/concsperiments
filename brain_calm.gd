@@ -39,4 +39,11 @@ func plan_done(plan):
 		brain.path_next_node()
 
 func process():
-	pass
+	var target = npc.find_visible_target()
+	if target != null:
+		npc.play_bark(brain.barks.get("enemy_found"))
+		brain.state = brain.AGGRESSIVE
+		npc.gun_ready = true
+		npc.attack_target = target
+		npc.set_plan_immediately(npc.stop)
+		npc.set_target_plan(npc.fire_at_target, 120, brain.fire_burst_frames)

@@ -49,6 +49,6 @@ func fire():
 	gun.shooter.rotation = Vector3.ZERO
 	if character.aim_target != null:
 		gun.shooter.look_at(character.aim_target)
-	gun.shooter.rotate(gun.shooter.basis.z.normalized(), randf() * 2*PI)
-	gun.shooter.rotate(gun.shooter.basis.x.normalized(), randf() * spread)
-	gun.fire()
+	#gun.shooter.rotate(gun.shooter.basis.z.normalized(), randf() * 2*PI)
+	#gun.shooter.rotate(gun.shooter.basis.x.normalized(), randf() * spread)
+	gun.fire(character.aim_target, spread)
