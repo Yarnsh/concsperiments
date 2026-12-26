@@ -54,8 +54,14 @@ func plan_done(plan):
 				npc.set_target_plan(npc.fire_at_target, 0, brain.fire_burst_frames)
 			npc.move_to_random:
 				npc.set_target_plan(npc.fire_at_target, 0, brain.fire_burst_frames)
+			_:
+				npc.set_target_plan(npc.stop, 0, brain.fire_break_frames)
 
 func process():
+	if npc.get_ammo_current() == 0:
+		npc.set_target_plan(npc.reload, 0)
+		return
+	
 	if state == FIRING:
 		pass
 	elif state == SEARCHING:

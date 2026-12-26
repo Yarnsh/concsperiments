@@ -44,68 +44,76 @@ func _ready() -> void:
 	npc.speed_input = 0
 
 func path_ready():
-	npc.set_path(path.points[0])
+	if !npc.body.dead:
+		npc.set_path(path.points[0])
 
 func damage_reaction(info):
-	match state:
-		CALM:
-			calm_brain.damage_reaction(info)
-		SEARCHING:
-			searching_brain.damage_reaction(info)
-		AGGRESSIVE:
-			aggressive_brain.damage_reaction(info)
-		PANIC:
-			panic_brain.damage_reaction(info)
+	if !npc.body.dead:
+		match state:
+			CALM:
+				calm_brain.damage_reaction(info)
+			SEARCHING:
+				searching_brain.damage_reaction(info)
+			AGGRESSIVE:
+				aggressive_brain.damage_reaction(info)
+			PANIC:
+				panic_brain.damage_reaction(info)
 
 func noise_reaction(info):
-	var source = info.get("source")
-	if source == npc.body:
-		return
-	match state:
-		CALM:
-			calm_brain.noise_reaction(info)
-		SEARCHING:
-			searching_brain.noise_reaction(info)
-		AGGRESSIVE:
-			aggressive_brain.noise_reaction(info)
-		PANIC:
-			panic_brain.noise_reaction(info)
+	if !npc.body.dead:
+		var source = info.get("source")
+		if source == npc.body:
+			return
+		match state:
+			CALM:
+				calm_brain.noise_reaction(info)
+			SEARCHING:
+				searching_brain.noise_reaction(info)
+			AGGRESSIVE:
+				aggressive_brain.noise_reaction(info)
+			PANIC:
+				panic_brain.noise_reaction(info)
 
 func path_next_node():
-	if path != null:
-		path_idx += path_dir
-		if path_idx < 0 or path_idx >= len(path.points):
-			if path.ping_pong:
-				path_dir = -path_dir
-				path_idx += path_dir * 2
-			elif path.loop:
-				path_idx = posmod(path_idx, len(path.points))
-			else:
-				path = null
+	if !npc.body.dead:
 		if path != null:
-			npc.set_path(path.points[path_idx])
+			path_idx += path_dir
+			if path_idx < 0 or path_idx >= len(path.points):
+				if path.ping_pong:
+					path_dir = -path_dir
+					path_idx += path_dir * 2
+				elif path.loop:
+					path_idx = posmod(path_idx, len(path.points))
+				else:
+					path = null
+			if path != null:
+				npc.set_path(path.points[path_idx])
+		else:
+			npc.set_plan_immediately(npc.stop)
 
 func plan_done(plan):
-	match state:
-		CALM:
-			calm_brain.plan_done(plan)
-		SEARCHING:
-			searching_brain.plan_done(plan)
-		AGGRESSIVE:
-			aggressive_brain.plan_done(plan)
-		PANIC:
-			panic_brain.plan_done(plan)
+	if !npc.body.dead:
+		match state:
+			CALM:
+				calm_brain.plan_done(plan)
+			SEARCHING:
+				searching_brain.plan_done(plan)
+			AGGRESSIVE:
+				aggressive_brain.plan_done(plan)
+			PANIC:
+				panic_brain.plan_done(plan)
 
 func _physics_process(delta: float) -> void:
-	match state:
-		CALM:
-			calm_brain.process()
-		SEARCHING:
-			searching_brain.process()
-		AGGRESSIVE:
-			aggressive_brain.process()
-		PANIC:
-			panic_brain.process()
+	if !npc.body.dead:
+		match state:
+			CALM:
+				calm_brain.process()
+			SEARCHING:
+				searching_brain.process()
+			AGGRESSIVE:
+				aggressive_brain.process()
+			PANIC:
+				panic_brain.process()
 
 func _sees_target(age):
 	return npc.target_visibility_check and npc.target_visibility_change_age > age

@@ -37,6 +37,8 @@ func noise_reaction(info):
 func plan_done(plan):
 	if plan == npc.follow_path:
 		brain.path_next_node()
+	elif plan == npc.reload:
+		brain.path_next_node()
 
 func process():
 	var target = npc.find_visible_target()
@@ -47,3 +49,5 @@ func process():
 		npc.attack_target = target
 		npc.set_plan_immediately(npc.stop)
 		npc.set_target_plan(npc.fire_at_target, 120, brain.fire_burst_frames)
+	elif npc.get_ammo_current() != npc.get_ammo_max():
+		npc.set_target_plan(npc.reload, 0)

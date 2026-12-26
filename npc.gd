@@ -117,7 +117,7 @@ func follow_path():
 		move_input = Vector2.DOWN
 	elif path != null:
 		path = null
-		plan_done.emit()
+		plan_done.emit(current_plan)
 		return
 
 func move_to_point_range(dist):
@@ -187,6 +187,11 @@ func fire_and_pursue_target():
 func pursue_target():
 	move_towards_until_range(1)
 
+func reload():
+	body.input.tap_input("Reload", 1.0)
+	# TODO: figure out how long the reload is and wait
+	plan_done.emit(current_plan)
+
 func _update_target_visibility():
 	target_visibility_age = 0
 	var tvc = false
@@ -221,6 +226,17 @@ func _damage_taken(info):
 		damage_taken.emit(info)
 func _noise_heard(info):
 	noise_heard.emit(info)
+
+func get_ammo_current():
+	if model.gun != null:
+		return model.gun.get_ammo_current()
+	else:
+		return -1
+func get_ammo_max():
+	if model.gun != null:
+		return model.gun.get_ammo_max()
+	else:
+		return -1
 
 func play_bark(stream):
 	if stream != null:

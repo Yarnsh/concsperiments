@@ -128,6 +128,7 @@ func emit_noise():
 
 func reload():
 	ammo = max_ammo
+	# TODO: animation and locking you out from gun inputs while its going or something
 
 func fire_held():
 	if auto:

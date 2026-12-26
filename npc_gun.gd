@@ -44,11 +44,20 @@ func drop_gun():
 func action_pressed(action):
 	if action == "Fire":
 		fire()
+	elif action == "Reload":
+		gun.reload()
+
+func get_ammo_current():
+	if gun != null:
+		return gun.ammo
+	return -1
+func get_ammo_max():
+	if gun != null:
+		return gun.max_ammo
+	return -1
 
 func fire():
 	gun.shooter.rotation = Vector3.ZERO
 	if character.aim_target != null:
 		gun.shooter.look_at(character.aim_target)
-	#gun.shooter.rotate(gun.shooter.basis.z.normalized(), randf() * 2*PI)
-	#gun.shooter.rotate(gun.shooter.basis.x.normalized(), randf() * spread)
 	gun.fire(character.aim_target, spread)

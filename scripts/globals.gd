@@ -52,6 +52,11 @@ class Inputs:
 				action_pressed.emit(action)
 			pressed[action] = value
 	
+	func tap_input(action, value):
+		if value != 0.0 and action not in just_pressed:
+			just_pressed.append(action)
+			action_pressed.emit(action)
+	
 	func set_2axis(value : Vector2, l, r, u, d):
 		if value.x < 0.0:
 			set_input(l, abs(value.x))
